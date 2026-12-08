@@ -1,4 +1,4 @@
-# To-Eat List
+# To-Eat List 2.0
 
 A list of restaurants I want to try. I can mark each one as visited, rate it,
 and leave a note. When I can't decide where to go, **What should I eat?** picks
