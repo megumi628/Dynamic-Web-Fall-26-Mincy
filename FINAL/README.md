@@ -9,7 +9,7 @@ a place I haven't tried yet.
 
 ## User stories
 
-I often have difficulty choosing from a long list of restaurants, but at the same time, I also want to taste more delicious dishes of different cuisines and at different prices. So I updated my To-eat list, which can help me pick restaurants that suit my preference and needs today.
+I often struggle to choose from a long list of restaurants, yet I also want to try more delicious dishes from different cuisines and at different price points. So I updated my To-Eat list to help me pick a restaurant that fits my preference and needs on any given day.
 
 
 ## How to run it
