@@ -25,7 +25,7 @@ npm run dev          # terminal 2: the app, http://localhost:5173
 If the page says *"Could not reach the server"*, `npm run server` isn't
 running.
 
-## Why Redux (instead of props or Context)
+## Why Redux
 
 Many parts of the page use the same restaurant list: the list, the filters,
 the stats, and the picker. With props, `App` would have to hold all the data
@@ -46,6 +46,28 @@ prop.
 Some state stays in `useState` on purpose: whether a row's edit form is open,
 what you are typing in a form, and which place the picker chose. Only one
 component needs each of these, and they don't need to survive a refresh.
+
+## Three things from the list
+
+**Redux Toolkit, with two slices.** Many parts of the page use the same
+restaurants: the list, the filters, the numbers at the top, and the "What
+should I eat?" button. Instead of passing the data down from `App`, I put it
+in a Redux store. `restaurantsSlice` holds the places, and `filtersSlice`
+holds the cuisine, price, search and sort choices. Each component gets what it
+needs with `useSelector` and makes changes with `useDispatch`.
+
+**`createAsyncThunk` with `rejectWithValue`.** Every change is saved to
+json-server, so every save is a thunk. While it is saving, the button says
+"Saving…" or the row turns grey. When it works, the new data goes into the
+store. When it fails, `rejectWithValue` shows a simple message I wrote, like
+"Could not reach the server. Is `npm run server` running?", instead of a
+confusing error.
+
+**Selectors.** I don't store anything I can work out from the list. The
+filtered list, the numbers at the top, and the places the picker can choose
+from are all worked out with `createSelector`. The picker uses the same filter
+as the list, so if I filter by price, the picker only picks from that price
+too. Because these are worked out every time, they always match the list.
 
 ## Developer checklist 
 
