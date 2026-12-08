@@ -107,6 +107,30 @@ too. Because these are worked out every time, they always match the list.
 5. **Redux first.** Passing the field down from `App` got too messy, so I
    moved the data into Redux.
 
+## What broke, and how I worked it out
+
+1. **Editing a place erased its rating.** After I changed a price, the place lost
+its rating and was no longer marked as visited. I opened `db.json` and saw
+that only the fields from the edit form were left. That is because PUT
+replaces the whole record. To fix it, the edit now sends the full record with
+the changes added on top.
+
+2. **A warning about old places.** My 152 places from the midterm have no price.
+When I edited one, the price box got `undefined`, and React showed a warning
+in the console. To fix it, the price box starts as an empty string instead.
+An empty price means "not set yet", and the "No price yet" filter helps me
+find these places.
+
+3. **Labels cut off on a phone.** When I added the Price dropdown, the filter row
+got too crowded on a small screen and the labels were cut off. I found this by
+making the browser phone-sized in Chrome's dev tools. To fix it, I made the
+labels shorter: "Cuisine" and "Price".
+
+4. **Passing data around got messy.** To add the price and the picker, I had to
+pass the list and filters through components that didn't use them. To fix it,
+I moved the data into Redux first, before adding the new features.
+
+
 ## With another week
 
 - TypeScript: a `Restaurant` type and typed hooks.
