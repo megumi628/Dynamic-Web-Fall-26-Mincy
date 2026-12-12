@@ -137,5 +137,5 @@ I moved the data into Redux first, before adding the new features.
 - A "visited on" date, so I could sort by most recently visited.
 - Import places straight from a Google Maps export instead of pasting names.
 
-##PowerPoint
+## PowerPoint
 https://docs.google.com/presentation/d/1Vi5eIKDWZHCrc3a1Hy9tRRn2VgWW5cWL/edit?usp=sharing&ouid=108555970548988884826&rtpof=true&sd=true
