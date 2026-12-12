@@ -15,6 +15,7 @@ export const createTodo = async ({title, category, price = ''}) => {
     rating: 0,
     note: '',
     done: false,
+    visitedAt: null,
   })
   return response.data
 }
