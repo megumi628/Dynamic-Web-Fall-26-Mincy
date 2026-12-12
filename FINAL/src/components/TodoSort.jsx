@@ -5,6 +5,7 @@ import {selectFilters} from '../features/selectors'
 const OPTIONS = [
   {value: 'az', label: 'A to Z'},
   {value: 'rating', label: 'Top rated'},
+  {value: 'recent', label: 'Recent'},
 ]
 
 const TodoSort = () => {
