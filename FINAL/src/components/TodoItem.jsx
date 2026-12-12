@@ -105,11 +105,6 @@ const TodoItem = (props) => {
                 {todo.price}
               </span>
             )}
-            {todo.done && todo.visitedAt && (
-              <span className="text-xs text-apple-gray">
-                Visited {formatVisited(todo.visitedAt)}
-              </span>
-            )}
             {/* only a place you have actually been to can be rated */}
             {todo.done && (
               <select
@@ -121,6 +116,11 @@ const TodoItem = (props) => {
               >
                 {renderedRatings}
               </select>
+            )}
+            {todo.done && todo.visitedAt && (
+              <span className="text-xs text-apple-gray">
+                Visited {formatVisited(todo.visitedAt)}
+              </span>
             )}
             {/* no note yet on a visited place: offer to write one */}
             {todo.done && !todo.note && (
