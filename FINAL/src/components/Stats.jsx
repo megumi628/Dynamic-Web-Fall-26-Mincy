@@ -2,7 +2,8 @@ import {useSelector} from 'react-redux'
 import {selectStats} from '../features/selectors'
 
 const Stats = () => {
-  const {total, visited, left, average} = useSelector(selectStats)
+  const {total, visited, left, average, visitedThisMonth} =
+    useSelector(selectStats)
 
   if (total === 0) {
     return null
@@ -13,6 +14,13 @@ const Stats = () => {
       <span className="font-medium text-apple-ink">{visited}</span> of {total}{' '}
       visited · <span className="font-medium text-apple-ink">{left}</span>{' '}
       {left === 1 ? 'place' : 'places'} left to try
+      {visitedThisMonth > 0 && (
+        <>
+          {' '}
+          · <span className="font-medium text-apple-ink">{visitedThisMonth}</span>{' '}
+          this month
+        </>
+      )}
       {average !== null && (
         <>
           {' '}
