@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {useDispatch, useSelector} from 'react-redux'
 import TodoEdit from './TodoEdit'
 import {mapLink} from '../mapLink'
+import {today, formatVisited} from '../visited'
 import {patchRestaurant, removeRestaurant} from '../features/restaurantsSlice'
 import {
   selectCategoryColors,
@@ -27,7 +28,10 @@ const TodoItem = (props) => {
   }
 
   const handleToggle = () => {
-    dispatch(patchRestaurant({id: todo.id, changes: {done: !todo.done}}))
+    const changes = todo.done
+      ? {done: false, visitedAt: null}
+      : {done: true, visitedAt: today()}
+    dispatch(patchRestaurant({id: todo.id, changes}))
   }
 
   const handleRate = (event) => {
@@ -99,6 +103,11 @@ const TodoItem = (props) => {
             {todo.price && (
               <span className="rounded-full bg-black/[0.06] px-2.5 py-0.5 text-xs font-semibold tracking-wide text-apple-ink">
                 {todo.price}
+              </span>
+            )}
+            {todo.done && todo.visitedAt && (
+              <span className="text-xs text-apple-gray">
+                Visited {formatVisited(todo.visitedAt)}
               </span>
             )}
             {/* only a place you have actually been to can be rated */}
