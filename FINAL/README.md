@@ -136,3 +136,6 @@ I moved the data into Redux first, before adding the new features.
 - TypeScript: a `Restaurant` type and typed hooks.
 - A "visited on" date, so I could sort by most recently visited.
 - Import places straight from a Google Maps export instead of pasting names.
+
+##PowerPoint
+https://docs.google.com/presentation/d/1Vi5eIKDWZHCrc3a1Hy9tRRn2VgWW5cWL/edit?usp=sharing&ouid=108555970548988884826&rtpof=true&sd=true
