@@ -6,6 +6,7 @@ import FieldError from './FieldError'
 import {resolveCategory} from '../categories'
 import {validatePlace} from '../validation'
 import {editRestaurant} from '../features/restaurantsSlice'
+import {today} from '../visited'
 import {
   selectRestaurants,
   selectCategories,
@@ -27,6 +28,7 @@ const TodoEdit = (props) => {
   const [newName, setNewName] = useState('')
   const [note, setNote] = useState(todo.note || '')
   const [price, setPrice] = useState(todo.price || '')
+  const [visitedAt, setVisitedAt] = useState(todo.visitedAt || '')
   const [errors, setErrors] = useState({})
 
   const handleTitleChange = (event) => {
@@ -70,6 +72,7 @@ const TodoEdit = (props) => {
             category: resolveCategory(choice, newName, categories),
             price,
             note: note.trim(),
+            visitedAt: visitedAt || null,
           },
         })
       ).unwrap()
@@ -116,6 +119,18 @@ const TodoEdit = (props) => {
           <PriceSelect value={price} onChange={setPrice} emptyLabel="No price" />
         </div>
       </div>
+      {todo.done && (
+        <label className="flex items-center gap-2 text-[15px] text-apple-gray">
+          Visited on
+          <input
+            type="date"
+            value={visitedAt}
+            onChange={handleVisitedAtChange}
+            max={today()}
+            className="input-apple w-auto py-1"
+          />
+        </label>
+      )}
       <div className="flex items-center gap-4">
         <button
           disabled={isSaving}
