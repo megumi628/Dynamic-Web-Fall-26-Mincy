@@ -134,8 +134,9 @@ I moved the data into Redux first, before adding the new features.
 ## With another week
 
 - TypeScript: a `Restaurant` type and typed hooks.
-- A "visited on" date, so I could sort by most recently visited.
+- ~~A "visited on" date, so I could sort by most recently visited.~~
 - Import places straight from a Google Maps export instead of pasting names.
+- ~~Count how many places I visited this month~~
 
 ## PowerPoint
 
