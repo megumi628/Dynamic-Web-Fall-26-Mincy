@@ -1,5 +1,6 @@
 import {createSelector} from '@reduxjs/toolkit'
 import {buildCategoryColors} from '../categoryColors'
+import {today} from '../visited'
 
 // plain lookups
 export const selectRestaurants = (state) => state.restaurants.items
@@ -79,6 +80,12 @@ export const selectVisibleRestaurants = createSelector(
             (b.rating || 0) - (a.rating || 0) || a.title.localeCompare(b.title)
           )
         }
+        if (filters.sort === 'recent') {
+          return (
+            (b.visitedAt || '').localeCompare(a.visitedAt || '') ||
+            a.title.localeCompare(b.title)
+          )
+        }
         return a.title.localeCompare(b.title)
       })
 )
@@ -96,10 +103,16 @@ export const selectStats = createSelector([selectRestaurants], (items) => {
       ? null
       : rated.reduce((sum, item) => sum + item.rating, 0) / rated.length
 
+  const thisMonth = today().slice(0, 7)
+  const visitedThisMonth = visited.filter((item) =>
+    (item.visitedAt || '').startsWith(thisMonth)
+  ).length
+
   return {
     total: items.length,
     visited: visited.length,
     left: items.length - visited.length,
     average,
+    visitedThisMonth,
   }
 })
